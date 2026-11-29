@@ -201,7 +201,7 @@ function dedupe(bank, items){
 function checkQ(q){
   var e = [];
   if(!TYPES[q.type]) e.push('題型不明');
-  if(!str(q.q).trim()) e.push('沒有題幹');
+  if(!str(q.q).trim()) e.push('沒有題目');
   if(q.type === 's' || q.type === 'm'){
     if(q.opts.length < 2) e.push('選項少於 2 個');
     var ks = q.opts.map(normKey); if(new Set(ks).size !== ks.length) e.push('選項重複');
@@ -264,12 +264,12 @@ function aiPrompt(batch, o){
   if(tw.s) types.push('單選題 s（4 個選項、只有 1 個正確）');
   if(tw.m) types.push('多選題 m（4～5 個選項、2 個以上正確）');
   if(tw.t) types.push('是非題 t（ans 填「對」或「錯」）');
-  if(tw.f) types.push('填空題 f（題幹用「（　　）」挖空，ans 填正確詞語）');
+  if(tw.f) types.push('填空題 f（題目用「（　　）」挖空，ans 填正確詞語）');
   var levels = (o.bloom && o.bloom.length ? o.bloom : BLOOM).join('、');
   var h = '你是一位嚴謹的課程出題老師。請「只根據下面的講義內容」出 ' + clampN(o.n, 1, 40, 10) + ' 題測驗題，使用繁體中文（台灣用語）。\n\n' +
     '題型：' + types.join('；') + '\n認知層次請分布在：' + levels + '（應用、分析題要用講義裡的觀念設計情境，但情境裡不可出現講義沒有的專業事實）\n難度：' + (o.diff || '易、中、難都要有') + '\n\n' +
-    '規則：\n1. 只能使用講義裡寫到的事實與數字，不可以編造數字、人名、法條、案例結果。\n2. 每題都要附「quote」：從講義逐字複製、能證明答案的一句話（30 字內，不要改字）。\n3. 每題附「page」：quote 所在的頁面代號（例如 P2）。\n4. 選項要長度相近、看起來合理；不要用「以上皆是」「以上皆非」。\n5. 題幹不要照抄大段原文；不可以模仿真實人物的口吻，也不要出現真實人物或既有卡通角色。\n6. 題目不重複，也不要只換字的相似題。\n\n' +
-    '只回傳 JSON，不要其他文字，格式：\n{"questions":[{"type":"s","q":"題幹","opts":["選項1","選項2","選項3","選項4"],"ans":"B","page":"P1","quote":"講義原句","bloom":"理解","diff":"中","explain":"一句話解析"}]}\n' +
+    '規則：\n1. 只能使用講義裡寫到的事實與數字，不可以編造數字、人名、法條、案例結果。\n2. 每題都要附「quote」：從講義逐字複製、能證明答案的一句話（30 字內，不要改字）。\n3. 每題附「page」：quote 所在的頁面代號（例如 P2）。\n4. 選項要長度相近、看起來合理；不要用「以上皆是」「以上皆非」。\n5. 題目不要照抄大段原文；不可以模仿真實人物的口吻，也不要出現真實人物或既有卡通角色。\n6. 題目不重複，也不要只換字的相似題。\n\n' +
+    '只回傳 JSON，不要其他文字，格式：\n{"questions":[{"type":"s","q":"題目","opts":["選項1","選項2","選項3","選項4"],"ans":"B","page":"P1","quote":"講義原句","bloom":"理解","diff":"中","explain":"一句話解析"}]}\n' +
     '（ans：單選填一個字母、多選填字母組合如 "AC"、是非填 "對" 或 "錯"、填空填答案文字；字母 A 是第一個選項）\n\n講義內容：\n';
   batch.forEach(function(p, i){ h += '\n[P' + (i + 1) + '｜' + p.file + '｜第 ' + p.page + ' 頁]\n' + cleanText(p.text) + '\n'; });
   return h;

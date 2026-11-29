@@ -450,7 +450,7 @@ function editQ(id){
   openModal('<h2>' + (id ? '✎ 修改題目' : '＋ 新增題目') + '</h2>' +
     '<div class="row"><label class="fld">題型<select id="eType">' + Object.keys(D.TYPES).map(function(t){ return '<option value="' + t + '"' + (q.type === t ? ' selected' : '') + '>' + D.TYPES[t] + '</option>'; }).join('') + '</select></label>' +
     '<label class="fld">章節<input id="eCh" value="' + esc(q.chapter) + '" list="chList"><datalist id="chList">' + chapters().map(function(c){ return '<option value="' + esc(c) + '">'; }).join('') + '</datalist></label></div>' +
-    '<label class="fld">題幹<textarea id="eQ" rows="3">' + esc(q.q) + '</textarea></label>' +
+    '<label class="fld">題目<textarea id="eQ" rows="3">' + esc(q.q) + '</textarea></label>' +
     '<label class="fld">選項（一行一個，選擇題用）<textarea id="eOpts" rows="4">' + esc(q.opts.join('\n')) + '</textarea></label>' +
     '<label class="fld">答案<input id="eAns" value="' + esc(q.type === 't' ? (q.ans === 'A' ? '對' : '錯') : q.ans) + '"><small>單選填 B；多選填 AC；是非填 對／錯；填空填答案文字，可接受的寫法用「／」隔開（例如 台北／臺北）</small></label>' +
     '<div class="row"><label class="fld">難度<select id="eDiff">' + D.DIFF.map(function(x, i){ return '<option value="' + i + '"' + (q.diff === i ? ' selected' : '') + '>' + x + '</option>'; }).join('') + '</select></label>' +
